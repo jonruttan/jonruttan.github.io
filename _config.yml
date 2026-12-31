@@ -27,6 +27,10 @@ url: "https://jonruttan.github.io" # the base hostname & protocol for your site,
 twitter_username: jonruttan
 github_username:  jonruttan
 
+# Where x-cast's player is served (_includes/x-cast.html): cast-player.css
+# and cast-player.js, as they are on x-cast's main branch.
+x_cast_player: https://jonruttan.github.io/x-cast
+
 # Build settings
 theme: minima
 
