@@ -1,0 +1,27 @@
+{% comment %}
+  Embed a terminal recording, played by x-cast's player.
+
+  Parameters:
+    src      — the frame file, a path relative to site root
+    caption  — optional figure caption
+    poster   — optional second of the recording shown before it is played;
+               past the end is the last screen
+    speed    — optional pace: 2 is twice as fast
+    autoplay — optional: start playing when the page loads
+    loop     — optional: start again at the end
+
+  Usage:
+    {% include x-cast.html src="/assets/x-cast/casts/x.frames.json" poster="3" caption="x at a shell prompt" %}
+
+  A frame file is rendered from a recording with x-cast
+  (https://github.com/jonruttan/x-cast):
+    x -l cast -- render -o NAME.frames.json NAME.cast
+  The player is x-cast's web/cast-player.js and web/cast-player.css,
+  copied to assets/x-cast/ as published.
+{% endcomment %}
+<figure class="x-cast-figure">
+  <link rel="stylesheet" href="{{ '/assets/x-cast/cast-player.css' | relative_url }}">
+  <div class="x-cast" data-src="{{ include.src | relative_url }}"{% if include.poster %} data-poster="{{ include.poster }}"{% endif %}{% if include.speed %} data-speed="{{ include.speed }}"{% endif %}{% if include.autoplay %} data-autoplay{% endif %}{% if include.loop %} data-loop{% endif %}></div>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
+<script src="{{ '/assets/x-cast/cast-player.js' | relative_url }}" defer></script>
